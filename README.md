@@ -63,6 +63,10 @@ Needs MongoDB server 5.0+ and the `mongodb` driver 6, 7 or 8.
 > Prefer driver 7.9 or newer (needs Node 20.19+). Driver 6 has a published advisory without a fix in the 6.x line
 > ([GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c), about `mongodb+srv://` validation).
 
+> Known server problem: on MongoDB 8.3.16, `rank()` and `denseRank()` give equal values different ranks when a later
+> `.sort()` adds a tie-breaker (window sort `-total`, then `.sort("-total", "code")`). Plain pipelines do the same, and
+> 7.0.24 is correct. On 8.3, sort by the window's own keys only.
+
 ```ts
 import { defineDb, t, table } from "aggmate";
 
@@ -89,8 +93,8 @@ await db.createIndexes();                       // once per deploy; indexes ever
 `.optional() .nullable() .default(v) .unique() .index()`. Table options: `timestamps`, `collection` (real collection
 name), `indexes` (e.g. `[{ fields: ["status", "-createdAt"] }]`).
 
-Already on mongoose? `db.use(mongoose.connection.db)` shares its connection. Both must use the same major version of
-the `mongodb` driver.
+Already on mongoose? `db.use(mongoose.connection.db)` shares its connection. Install exactly the
+`mongodb` version that mongoose uses (`npm ls mongodb` shows it); with another version TypeScript rejects the call.
 
 ## Aggregation
 

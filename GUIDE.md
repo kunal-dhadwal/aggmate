@@ -63,8 +63,8 @@ await db.connect("mongodb://localhost:27017", { dbName: "shop" });
 await db.createIndexes();                         // creates an index for every t.ref()
 ```
 
-`_id` is added for you. Already using Mongoose? Replace `connect` with `db.use(mongoose.connection.db)`; both must use
-the same major version of the `mongodb` driver.
+`_id` is added for you. Already using Mongoose? Replace `connect` with `db.use(mongoose.connection.db)` and install
+exactly the `mongodb` version that Mongoose uses (`npm ls mongodb` shows it); with another version TypeScript rejects the call.
 
 ## 3. Write queries with aggmate
 

@@ -46,17 +46,21 @@
   "devDependencies": {
     "aggmate": "file:..",
     "@dagrejs/dagre": "^1.1.8",
-    "@preact/preset-vite": "^2.10.6",
     "@types/node": "^20.19.43",
-    "bson": "^6.10.4",
+    "bson": "^7.4.0",
     "mingo": "^7.2.8",
     "monaco-editor": "^0.52.2",
-    "mongodb": "^6.22.0",
-    "mongodb-memory-server": "^10.4.3",
+    "mongodb": "^7.10.1",
+    "mongodb-memory-server": "^12.1.0",
     "preact": "^10.29.8",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "tsup": {
+      "esbuild": "^0.28.2"
+    }
   }
 }
