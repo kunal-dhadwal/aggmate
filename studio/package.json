@@ -1,0 +1,62 @@
+{
+  "name": "aggmate-studio",
+  "version": "0.1.0",
+  "description": "Schema docs and a query playground for aggmate databases.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "dev": "vite --mode demo",
+    "build": "tsup && vite build",
+    "build:demo": "vite build --mode demo",
+    "preview": "vite preview --mode demo --outDir dist-demo",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "aggmate",
+    "mongodb",
+    "schema",
+    "documentation",
+    "playground"
+  ],
+  "peerDependencies": {
+    "aggmate": "^0.1.0",
+    "mongodb": "^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "aggmate": "file:..",
+    "@dagrejs/dagre": "^1.1.8",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^20.19.43",
+    "bson": "^6.10.4",
+    "mingo": "^7.2.8",
+    "monaco-editor": "^0.52.2",
+    "mongodb": "^6.22.0",
+    "mongodb-memory-server": "^10.4.3",
+    "preact": "^10.29.8",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

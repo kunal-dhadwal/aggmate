@@ -1,0 +1,19 @@
+// The few driver types aggmate refers to, for the suggestions in the editor.
+export class ObjectId {
+  constructor(id?: string);
+  toHexString(): string;
+  equals(other: ObjectId | string): boolean;
+  getTimestamp(): Date;
+  private readonly _bsontype: "ObjectId";
+}
+export interface Document { [key: string]: any }
+export type AggregateOptions = Record<string, any>;
+export type AggregationCursor<T = any> = AsyncIterable<T> & { toArray(): Promise<T[]> };
+export type Collection<T = any> = any;
+export type ClientSession = any;
+export type MongoClientOptions = Record<string, any>;
+export type MongoClient = any;
+export type Db = any;
+export namespace BSON {
+  type Document = { [key: string]: any };
+}

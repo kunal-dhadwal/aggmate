@@ -1,0 +1,24 @@
+{
+  "name": "aggmate-sample-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "tsx src/seed.ts",
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "aggmate": "file:../aggmate-0.1.0.tgz",
+    "aggmate-studio": "file:../studio/aggmate-studio-0.1.0.tgz",
+    "express": "^5.3.0",
+    "mongodb": "^6.22.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
